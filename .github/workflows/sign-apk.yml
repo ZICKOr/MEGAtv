@@ -23,33 +23,40 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Locate apksigner
+      - name: Locate build-tools
         run: |
-          APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
-          echo "Using $APKSIGNER"
-          echo "APKSIGNER=$APKSIGNER" >> "$GITHUB_ENV"
+          BT=$(dirname "$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)")
+          echo "Build-tools: $BT"
+          echo "APKSIGNER=$BT/apksigner" >> "$GITHUB_ENV"
+          echo "ZIPALIGN=$BT/zipalign" >> "$GITHUB_ENV"
+
+      - name: Zipalign (4K page-align native libs)
+        run: |
+          "$ZIPALIGN" -f -p 4 "${{ github.event.inputs.apk_path }}" MEGAtv-aligned.apk
+          "$ZIPALIGN" -c -p 4 -v MEGAtv-aligned.apk
 
       - name: Create keystore from base64
         run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > megakey.keystore
 
-      - name: Sign APK with v1+v2+v3
+      - name: Sign APK with v2+v3
         run: |
           "$APKSIGNER" sign \
             --ks megakey.keystore \
             --ks-key-alias megatv \
             --ks-pass pass:megatv2027 \
             --key-pass pass:megatv2027 \
-            --v1-signing-enabled true \
+            --v1-signing-enabled false \
             --v2-signing-enabled true \
             --v3-signing-enabled true \
             --out MEGAtv-signed.apk \
-            "${{ github.event.inputs.apk_path }}"
+            MEGAtv-aligned.apk
 
       - name: Verify signature
         run: $APKSIGNER verify --verbose --print-certs MEGAtv-signed.apk
 
-      - name: Update release asset
+      - name: Publish release asset
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release upload v1.0.0 MEGAtv-signed.apk#MEGAtv-v1.0.0.apk --clobber --repo ZICKOr/MEGAtv
+          cp MEGAtv-signed.apk MEGAtv-v1.0.0.apk
+          gh release upload v1.0.0 MEGAtv-v1.0.0.apk --clobber --repo ZICKOr/MEGAtv
