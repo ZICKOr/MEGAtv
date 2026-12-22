@@ -58,5 +58,5 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp MEGAtv-signed.apk MEGAtv-v1.0.0.apk
-          gh release upload v1.0.0 MEGAtv-v1.0.0.apk --clobber --repo ZICKOr/MEGAtv
+          cp MEGAtv-signed.apk MEGAtv-v1.0.1.apk
+          gh release upload v1.0.0 MEGAtv-v1.0.1.apk --clobber --repo ZICKOr/MEGAtv
