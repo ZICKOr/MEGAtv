@@ -1,52 +1,48 @@
-# MEGAtv
+﻿# MEGAtv
 
-Premium streaming app for Android TV and mobile.
+MEGAtv is a premium streaming app for Android TV and mobile.
+
+<a href="https://buymeacoffee.com/zied" target="_blank">
+  <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="60" />
+</a>
+
+## Download
+
+- Latest release: **v1.0.1**
+- APK: [MEGAtv-v1.0.1.apk](https://github.com/ZICKOr/MEGAtv/releases/download/v1.0.1/MEGAtv-v1.0.1.apk)
+- All releases: [Releases](https://github.com/ZICKOr/MEGAtv/releases)
+
+```bash
+adb install MEGAtv-v1.0.1.apk
+```
 
 ## Features
 
-- **Movies & TV Shows** - TMDB integration with metadata, trailers, cast
-- **Anime** - Episodes, seasons, multiple audio/subtitle tracks
-- **Live TV** - Xtream Codes, M3U playlists, MAC portal support
-- **Downloads** - Offline viewing with subtitle selection
-- **Favorites & History** - Sync across devices
-- **Picture-in-Picture** - Background playback
-- **Multi-language** - 50+ languages supported
+- Movies & TV Shows (TMDB metadata, trailers, cast)
+- Anime (episodes, seasons, audio/subtitle tracks)
+- Live TV (Xtream Codes, M3U playlists, MAC portal)
+- Downloads for offline viewing
+- Favorites & watch history (saved locally on device)
+- Picture-in-Picture playback
+- Multi-language UI
 
-## Screenshots
+## Support
 
-| Home | Live TV | Player | Downloads |
-|------|---------|--------|-----------|
-| ![Home](screenshots/home.png) | ![Live TV](screenshots/livetv.png) | ![Player](screenshots/player.png) | ![Downloads](screenshots/downloads.png) |
-
-## Installation
-
-Download the latest APK from [Releases](https://github.com/ZICKOr/MEGAtv/releases).
-
-```bash
-# Or install via ADB
-adb install MEGAtv-v1.0.0.apk
-```
+- Buy Me a Coffee: https://buymeacoffee.com/zied
+- Telegram: https://t.me/Zinzied
+- GitHub: https://github.com/ZICKOr/MEGAtv
 
 ## Requirements
 
-- Android 7.0 (API 24) or higher
+- Android 7.0 (API 24)+
 - Internet connection for streaming
 - Storage permission for downloads
 
-## Built With
+## Notes
 
-- Kotlin + Jetpack Compose
-- Hilt (DI)
-- Room (local database)
-- Retrofit + OkHttp (networking)
-- ExoPlayer (media playback)
-- Supabase (Live TV catalog)
-- TMDB API (metadata)
+- This repository publishes signed APK releases only (no source code).
+- Signed with v2/v3 signature scheme.
 
 ## Developer
 
 **ZIEDEV2027**
-
----
-
-⭐ Star this repo if you like MEGAtv!
