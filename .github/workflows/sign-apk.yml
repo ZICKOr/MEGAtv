@@ -23,48 +23,33 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          api-level: 34
-          ndk-version: r26d
-          build-tools-version: 34.0.0
+      - name: Locate apksigner
+        run: |
+          APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          echo "Using $APKSIGNER"
+          echo "APKSIGNER=$APKSIGNER" >> "$GITHUB_ENV"
 
       - name: Create keystore from base64
-        run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > megakey.keystore
+        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > megakey.keystore
 
-      - name: Sign APK with v2+v3
+      - name: Sign APK with v1+v2+v3
         run: |
-          apksigner sign \
+          "$APKSIGNER" sign \
             --ks megakey.keystore \
             --ks-key-alias megatv \
             --ks-pass pass:megatv2027 \
             --key-pass pass:megatv2027 \
+            --v1-signing-enabled true \
             --v2-signing-enabled true \
             --v3-signing-enabled true \
             --out MEGAtv-signed.apk \
-            ${{ github.event.inputs.apk_path }}
+            "${{ github.event.inputs.apk_path }}"
 
       - name: Verify signature
-        run: |
-          apksigner verify --print-certs MEGAtv-signed.apk
-
-      - name: Upload signed APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: MEGAtv-signed
-          path: MEGAtv-signed.apk
+        run: "$APKSIGNER" verify --verbose --print-certs MEGAtv-signed.apk
 
       - name: Update release asset
-        if: github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # Delete old asset
-          ASSET_ID=$(gh api repos/ZICKOr/MEGAtv/releases/tags/v1.0.0 --jq '.assets[] | select(.name=="MEGAtv-v1.0.0.apk") | .id')
-          if [ -n "$ASSET_ID" ]; then
-            gh api -X DELETE repos/ZICKOr/MEGAtv/releases/assets/$ASSET_ID
-          fi
-          # Upload new
-          gh release upload v1.0.0 MEGAtv-signed.apk --clobber
+          gh release upload v1.0.0 MEGAtv-signed.apk#MEGAtv-v1.0.0.apk --clobber --repo ZICKOr/MEGAtv
