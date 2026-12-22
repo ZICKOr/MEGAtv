@@ -46,7 +46,7 @@ jobs:
             "${{ github.event.inputs.apk_path }}"
 
       - name: Verify signature
-        run: "$APKSIGNER" verify --verbose --print-certs MEGAtv-signed.apk
+        run: $APKSIGNER verify --verbose --print-certs MEGAtv-signed.apk
 
       - name: Update release asset
         env:
