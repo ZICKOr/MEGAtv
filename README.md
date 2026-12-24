@@ -9,11 +9,11 @@ MEGAtv is a premium streaming app for Android TV and mobile.
 ## Download
 
 - Latest release: **v1.0.1**
-- APK: [MEGAtv-v1.0.1.apk](https://github.com/ZICKOr/MEGAtv/releases/download/v1.0.1/MEGAtv-v1.0.1.apk)
+- APK: [MEGAtv-v1.0.4.apk](https://github.com/ZICKOr/MEGAtv/releases/download/v1.0.1/MEGAtv-v1.0.4.apk)
 - All releases: [Releases](https://github.com/ZICKOr/MEGAtv/releases)
 
 ```bash
-adb install MEGAtv-v1.0.1.apk
+adb install MEGAtv-v1.0.4.apk
 ```
 
 ## Features
